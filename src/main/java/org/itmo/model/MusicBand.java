@@ -7,10 +7,12 @@ import lombok.NoArgsConstructor;
 
 import java.time.ZonedDateTime;
 import java.util.Date;
+import jakarta.persistence.Cacheable;
 
 @Data
 @NoArgsConstructor
 @Entity
+@Cacheable
 @Table(name = "music_band")
 public class MusicBand {
     @Id

@@ -8,9 +8,12 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.NoArgsConstructor;
 
+import jakarta.persistence.Cacheable;
+
 import java.time.ZonedDateTime;
 
 @Entity
+@Cacheable
 @Table(name = "import_history")
 @Getter
 @Setter

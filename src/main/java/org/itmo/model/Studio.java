@@ -5,9 +5,12 @@ import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import jakarta.persistence.Cacheable;
+
 @Data
 @NoArgsConstructor
 @Entity
+@Cacheable
 @Table(name = "studio")
 public class Studio {
     @Id

@@ -6,9 +6,12 @@ import jakarta.validation.constraints.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import jakarta.persistence.Cacheable;
+
 @Data
 @NoArgsConstructor
 @Entity
+@Cacheable
 @Table(name = "coordinates")
 public class Coordinates {
     @Id

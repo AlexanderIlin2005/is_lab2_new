@@ -4,10 +4,12 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import jakarta.persistence.Cacheable;
 
 @Data
 @NoArgsConstructor
 @Entity
+@Cacheable
 @Table(name = "album")
 public class Album {
     @Id
