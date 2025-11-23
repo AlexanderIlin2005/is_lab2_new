@@ -42,7 +42,7 @@ ext {
     springVersion = '6.2.10'
     springSecurityVersion = '6.5.3'
     thymeleafVersion = '3.1.2.RELEASE'
-    eclipselinkVersion = '4.0.3'
+    eclipselinkVersion = '4.0.2'
     jakartaPersistenceVersion = '3.1.0'
     postgresqlVersion = '42.7.3'
     jakartaServletVersion = '6.0.0'
@@ -131,6 +131,14 @@ dependencies {
 
     // ✅ НОВОЕ ИСПРАВЛЕНИЕ: Добавляем JCache-коннектор для Ehcache.
    // implementation 'org.ehcache:ehcache-jcache:3.10.8'
+
+    // Добавляем исключение для Jetty, чтобы он не тянул ненужные JTA API
+    implementation('org.eclipse.jetty:jetty-plus:11.0.24') {
+        // Убедитесь, что эта зависимость не тянет ненужные JTA/JNDI пакеты.
+        // Если вы используете Jakarta, возможно, вам нужно исключить "javax" JTA.
+        // Но лучше явно исключить Jakarta JTA, если оно не нужно:
+        exclude group: 'jakarta.transaction', module: 'jakarta.transaction-api'
+    }
 
     // ✅ Spring AOP (для логирования статистики)
     implementation "org.springframework:spring-aop:${springVersion}"
