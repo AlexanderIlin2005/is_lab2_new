@@ -4,7 +4,9 @@
              xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_1.xsd"
              version="3.1">
     <persistence-unit name="my-persistence-unit" transaction-type="RESOURCE_LOCAL">
-        <provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
+        <!-- ✅ МЕНЯЕМ ПРОВАЙДЕРА НА HIBERNATE -->
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
         <class>org.itmo.model.MusicBand</class>
         <class>org.itmo.model.Coordinates</class>
         <class>org.itmo.model.Album</class>
@@ -15,12 +17,20 @@
         <class>org.itmo.config.UserRoleConverter</class>
 
         <properties>
+            <!-- ✅ JDBC свойства оставляем, чтобы их мог прочитать DefaultPersistenceUnitManager в PersistenceConfig -->
             <property name="jakarta.persistence.jdbc.password" value="UVos.8847"/>
             <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
             <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/studs"/>
             <property name="jakarta.persistence.jdbc.user" value="s381032"/>
 
-            <property name="eclipselink.weaving" value="false"/>
+            <!-- ✅ Добавляем свойство Hibernate Dialect в persistence.xml (хотя оно есть и в PersistenceConfig) -->
+            <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect"/>
+
+            <!-- ❌ УДАЛЯЕМ ВСЕ СВОЙСТВА ECLIPSELINK -->
+            <!-- <property name="eclipselink.weaving" value="false"/> -->
+
+            <!-- Дополнительные свойства Hibernate (опционально) -->
+            <!-- <property name="hibernate.show_sql" value="true"/> -->
 
         </properties>
     </persistence-unit>
