@@ -325,6 +325,7 @@
                     <th>Статус</th>
                     <th>Добавлено объектов</th>
                     <th>Детали ошибки</th>
+                    <th>Файл</th> <!-- Добавьте эту строку -->
                 </tr>
                 </thead>
                 <tbody>
@@ -1583,14 +1584,19 @@
             ? `<a href="#" class="text-danger" onclick="event.preventDefault(); alert('Error Details:\\n${safeErrorDetails}');">Details</a>`
             : '';
 
-                row.innerHTML = `
-                    <td>${item.id}</td>
-                    <td>${item.launchedByUsername}</td>
-                    <td>${new Date(item.startTime * 1000).toLocaleString('ru-RU')}</td>
-                    <td><span class="${statusClass}" style="padding: 5px 8px; border-radius: 3px; font-size: 0.9em; display: inline-block;">${item.status}</span></td>
-                    <td>${addedCount}</td>
-                    <td>${errorDetails}</td>
-                `;
+                const downloadCell = item.fileName
+    ? `<a href="/api/import-history/${item.id}/download" target="_blank">Скачать</a>`
+    : `<span>Недоступно</span>`;
+
+row.innerHTML = `
+    <td>${item.id}</td>
+    <td>${item.launchedByUsername}</td>
+    <td>${new Date(item.startTime * 1000).toLocaleString('ru-RU')}</td>
+    <td><span class="${statusClass}" style="padding: 5px 8px; border-radius: 3px; font-size: 0.9em; display: inline-block;">${item.status}</span></td>
+    <td>${addedCount}</td>
+    <td>${errorDetails}</td>
+    <td>${downloadCell}</td>
+`;
             });
         }
 
