@@ -26,6 +26,10 @@
             <!-- ✅ Добавляем свойство Hibernate Dialect в persistence.xml (хотя оно есть и в PersistenceConfig) -->
             <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect"/>
 
+            <property name="hibernate.cache.use_second_level_cache" value="true"/>
+
+            <property name="hibernate.generate_statistics" value="true"/>
+
             <!-- ❌ УДАЛЯЕМ ВСЕ СВОЙСТВА ECLIPSELINK -->
             <!-- <property name="eclipselink.weaving" value="false"/> -->
 

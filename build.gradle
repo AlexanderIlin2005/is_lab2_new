@@ -124,6 +124,8 @@ dependencies {
     // Примечание: 'javax.cache' - это старый API, но он может потребоваться для совместимости с Ehcache.
     implementation 'javax.cache:cache-api:1.1.1'
 
+    implementation 'org.hibernate.orm:hibernate-jcache:6.4.4.Final' // <-- Добавить эту строку
+
 
     // Исключаем костыль для JTA, так как перешли на Hibernate
     implementation 'org.eclipse.jetty:jetty-plus:11.0.24'
