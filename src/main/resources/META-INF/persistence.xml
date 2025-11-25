@@ -30,12 +30,6 @@
 
             <property name="hibernate.generate_statistics" value="true"/>
 
-            <!-- ❌ УДАЛЯЕМ ВСЕ СВОЙСТВА ECLIPSELINK -->
-            <!-- <property name="eclipselink.weaving" value="false"/> -->
-
-            <!-- Дополнительные свойства Hibernate (опционально) -->
-            <!-- <property name="hibernate.show_sql" value="true"/> -->
-
         </properties>
     </persistence-unit>
 </persistence>
